@@ -18,7 +18,7 @@ body{margin:0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:
 .outils button.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
 .outils .sep{width:1px;height:20px;background:#d6d4ca;margin:0 6px}
 #vue{overflow:auto;height:calc(100vh - 150px);background:#fff}
-#plan{position:relative;width:2900px;height:5120px;transform-origin:0 0}
+#plan{position:relative;width:2900px;height:5350px;transform-origin:0 0}
 #plan svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .n{position:absolute;transform:translateX(-50%);border:2px solid;border-radius:10px;padding:11px 15px;transition:opacity .2s}
 .n .tg{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
@@ -72,86 +72,93 @@ body{margin:0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:
 <script>
 const L=(n)=>n; // noeuds : [id,type,etape,cx,y,w,tag,titre,[lignes],dash]
 const NOEUDS=[
-["seo","externe",1,330,40,380,"Être trouvé","Référencement SEO et GEO",["1 200 € par mois","Une page dédiée par activité, SEO local, données structurées, visibilité dans les assistants IA, version anglaise"]],
-["start","visiteur",1,1250,40,480,"Le visiteur","Un visiteur arrive",["Recherche Google ou question posée à une IA","Fiche Google du domaine, lien d'une plateforme","Sur mobile ou ordinateur, en français ou en anglais"]],
-["home","site",1,1250,250,480,"Page du site","Page d'accueil",["« Une maison à vivre, des moments à partager »","Priorité visible aux entreprises","Trois portes : se réunir, célébrer, séjourner"]],
-["d_porte","dec",1,1250,480,310,"","Quelle porte ?"],
-["p_reunir","site",1,560,790,390,"Page du site","Se réunir · Entreprises",["Journées d'étude, comités de direction, séminaires résidentiels, cohésion d'équipe, soirées d'entreprise","Activité principale, dès janvier 2027"]],
-["p_celebrer","site",1,1100,790,390,"Page du site","Célébrer · Familles et amis",["Anniversaires et anniversaires de mariage, retrouvailles, EVJF et EVG, mariages","Activité complémentaire choisie"]],
-["p_sejourner","site",1,1900,790,390,"Page du site","Séjourner · Vacances",["Les étés à Pléac, Noël au domaine, séjours en famille ou entre amis","Location en autonomie, à la semaine"]],
-["commun","site",1,2440,790,340,"Pages du site","Pages communes",["Le Chêne, Le Cèdre, l'orangerie, le parc, la table, l'esprit du domaine, FAQ","Reliées depuis les trois portes"]],
-["d_action","dec",1,830,1100,310,"","Devis ou visite ?"],
-["d_dates","dec",2,1900,1100,310,"","Dates libres ?"],
-["f_devis","site",1,430,1420,420,"Page du site","Formulaire de devis",["Entreprise : société, dates, nombre de personnes, hébergement ou non, besoins","Famille : type d'événement, date, invités, couchages"]],
-["v_creneaux","auto",1,1100,1420,380,"Automatique","Créneaux de visite libres",["Horaires de visite moins les événements, les indisponibilités et les visites déjà prises"]],
-["m_indispo","site",2,1500,1450,300,"Page du site","Dates indisponibles",["Message clair, autres dates proposées"]],
-["f_sejour","site",2,1900,1420,380,"Page du site","Demande de séjour",["Logement, dates, nombre de personnes, coordonnées, message","Pas de paiement en ligne"]],
+["seo","externe",2,330,40,380,"Être trouvé · option","Référencement SEO et GEO",["Référencement naturel : Google et assistants IA"]],
+["social","externe",2,330,230,380,"Être trouvé · en plus","Réseaux sociaux",["Le visiteur peut aussi arriver depuis les réseaux sociaux","Pas géré pour l'instant : proposé en plus"],1],
+["start","visiteur",1,1250,40,500,"Le visiteur","Un visiteur arrive",["Depuis Google ou une IA (référencement naturel)","Depuis les réseaux sociaux","Depuis la fiche Google ou une plateforme","Sur mobile ou ordinateur, en français ou en anglais"]],
+["home","site",1,1250,290,480,"Page du site","Page d'accueil",["« Une maison à vivre, des moments à partager »","Priorité visible aux entreprises","Trois portes : se réunir, célébrer, séjourner"]],
+["d_porte","dec",1,1250,520,310,"","Quelle porte ?"],
+["p_reunir","site",1,560,830,390,"Page du site","Se réunir · Entreprises",["Journées d'étude, comités de direction, séminaires résidentiels, cohésion d'équipe, soirées d'entreprise","Activité principale, dès janvier 2027"]],
+["p_celebrer","site",1,1100,830,390,"Page du site","Célébrer · Familles et amis",["Anniversaires et anniversaires de mariage, retrouvailles, EVJF et EVG, mariages","Activité complémentaire choisie"]],
+["p_sejourner","site",1,1900,830,390,"Page du site","Séjourner · Vacances",["Les étés à Pléac, Noël au domaine, séjours en famille ou entre amis","Une page par hébergement, une page pour le domaine entier"]],
+["g_chene","site",1,2450,700,330,"Page du site","Page Le Chêne",["Photos, capacité, équipements"]],
+["g_cedre","site",1,2450,840,330,"Page du site","Page Le Cèdre",["Photos, capacité, équipements"]],
+["g_dom","site",1,2450,980,330,"Page du site","Page Le domaine entier",["Les deux gîtes, le parc, l'orangerie"]],
+["d_action","dec",1,830,1140,310,"","Devis ou visite ?"],
+["f_app","site",2,1900,1180,440,"Application de gestion","Réservation en ligne",["Le client choisit les dates, le tarif et les options","Dates libres lues dans le calendrier central"]],
+["note_mode","neutre",2,2450,1330,340,"À choisir avec la cliente","Deux modes proposés",["Validation automatique si disponible, ou demande à valider par le domaine"],1],
+["d_mode","dec",2,1900,1420,310,"","Validation automatique ?"],
+["f_devis","site",1,430,1460,420,"Page du site","Formulaire de devis",["Entreprise : société, dates, nombre de personnes, hébergement ou non, besoins","Famille : type d'événement, date, invités, couchages"]],
+["v_creneaux","auto",1,1100,1460,380,"Automatique","Créneaux de visite libres",["Horaires de visite moins les événements, les indisponibilités et les visites déjà prises"]],
 ["a_accuse","auto",1,430,1790,360,"Automatique","Accusé de réception",["Mail au visiteur","Alerte immédiate au domaine"]],
-["v_form","site",1,1100,1740,380,"Page du site","Choix du créneau",["Nom, contact, activité, date d'événement envisagée, nombre de personnes"]],
-["s_attente","auto",2,1900,1740,380,"Automatique","Demande en attente",["Alerte au domaine","Blocage provisoire des dates : à décider"]],
-["agenda","externe",1,720,2060,320,"Outil externe","Agenda de travail du domaine",["Google ou Outlook : à confirmer","Visites, événements, indisponibilités"]],
-["v_confirm","auto",1,1250,2060,380,"Automatique","Visite confirmée",["Mail avec invitation de calendrier","Rendez-vous créé dans l'agenda"]],
-["crm","auto",2,1250,2420,600,"Automatique · CRM","Fiche de la demande",["Coordonnées, dates, besoins, activité, source, historique","Statuts : nouvelle, contactée, visite planifiée, devis envoyé, relance, gagnée ou perdue","Relances programmées. Avant l'étape 2 : simple e-mail à l'équipe"]],
-["mesure","auto",1,330,2420,380,"Automatique","Mesure des contacts directs",["Formulaires, visites et demandes comptés par page, activité et origine","Search Console, Analytics (le SEO est vendu)"]],
-["rapport","humain",1,330,2740,380,"Le domaine et OBT","Rapport mensuel",["Actions faites, résultats, priorité du mois suivant","Aucun classement garanti"]],
-["h_reponse","humain",2,1250,2740,480,"Le domaine","Le domaine répond",["Cible : pendant que le prospect est encore engagé","Propose une visite si utile"]],
-["d_type","dec",2,1250,3040,310,"","Quel type de demande ?"],
-["ext_devis","externe",3,560,3340,420,"Outil externe","Devis",["Dans leur logiciel de devis et de comptabilité (à identifier)","Après la visite si elle a eu lieu"],1],
-["d_valide","dec",2,1900,3340,310,"","Séjour accepté ?"],
-["h_event","humain",2,1400,3340,360,"Le domaine","Événement ou indisponibilité",["Saisi par l'équipe : privatisation, travaux, fermeture","Règle de blocage d'un événement : à confirmer"]],
-["h_refus","humain",2,2440,3340,340,"Le domaine","Refus ou autres dates",["Mail au visiteur, statut mis à jour"]],
-["d_gagne","dec",3,560,3640,310,"","Devis accepté ?"],
-["perdu","neutre",3,950,3690,230,"Sortie","Perdu",["Motif noté dans la fiche"],1],
-["cal","auto",2,1900,3690,440,"Automatique","Calendrier central des disponibilités",["Une ligne par logement et par date : Le Chêne, Le Cèdre, domaine entier","Domaine entier réservé : les deux gîtes sont bloqués","Un gîte réservé : domaine entier bloqué, l'autre gîte reste libre"]],
-["ext_contrat","externe",3,560,3960,420,"Outil externe","Contrat",["Préparé à partir de leurs modèles","Aucun envoi sans validation du domaine"],1],
-["d_conflit","dec",2,1900,4030,310,"","Conflit ?"],
-["h_alerte","humain",2,2440,4060,340,"Le domaine","Une personne tranche",["Le calendrier ne choisit jamais seul"]],
-["pub","auto",2,1900,4350,480,"Automatique","Publication des disponibilités",["Page Séjourner : dates grisées","Agenda de visites : pas de visite pendant un événement","Plateformes de réservation"]],
-["cm","externe",2,1100,4350,400,"Outil externe","Channel manager",["Si le domaine vend sur plusieurs plateformes","Abonnement à la charge du client","Sans lui : synchronisation différée, risque de double réservation"]],
-["plat","externe",2,500,4350,380,"Outil externe","Airbnb, Booking, autres",["À confirmer avec le client","Une réservation reçue ici revient dans le calendrier"]],
-["socle","neutre",0,1380,4740,2500,"Socle · sous toutes les pages","Ce qui tient tout le système",[]]
+["v_form","site",1,1100,1760,380,"Page du site","Choix du créneau",["Nom, contact, activité, date d'événement envisagée, nombre de personnes"]],
+["agenda","externe",1,720,2080,320,"Outil externe","Agenda de travail du domaine",["Google ou Outlook : à confirmer","Visites, événements, indisponibilités"]],
+["v_confirm","auto",1,1250,2080,380,"Automatique","Visite confirmée",["Mail avec invitation de calendrier","Rendez-vous créé dans l'agenda"]],
+["crm","auto",2,1250,2420,600,"Page de l'application","Page « Fiche de la demande »",["Coordonnées, dates, besoins, activité, source, historique","Statuts : nouvelle, contactée, visite planifiée, devis envoyé, relance, gagnée ou perdue","Relances programmées. Avant l'étape 2 : simple e-mail à l'équipe"]],
+["mesure","auto",1,330,2420,380,"Page de l'application","Page « Analyse des contacts »",["Contacts comptés par page, activité et origine","Formulaires, visites et demandes"]],
+["rapport","humain",1,330,2740,380,"Maintenance","Rapport mensuel",["Compté dans la maintenance"]],
+["d_type","dec",2,1250,2760,310,"","Quel type de demande ?"],
+["ext_devis","externe",3,560,3060,420,"Outil externe","Devis automatique",["Créé et envoyé depuis la fiche, dans leur logiciel de devis et de comptabilité (à identifier)"],1],
+["v_rappel","auto",2,1250,3060,360,"Automatique","Rappel de visite",["Rappel au visiteur la veille","Après la visite : devis automatique"]],
+["d_valide","dec",2,1900,3060,310,"","Séjour accepté ?"],
+["h_refus","humain",2,2440,3060,340,"Le domaine","Refus ou autres dates",["Mail au visiteur, statut mis à jour"]],
+["d_gagne","dec",3,560,3360,310,"","Devis accepté ?"],
+["perdu","neutre",3,560,3660,230,"Sortie","Perdu",["Motif noté dans la fiche"],1],
+["docs","externe",3,1900,3360,500,"Documents","Contrat, devis et lien de paiement",["Créés et envoyés tout d'un coup","Séjour réservé : tout part ensemble","Événement : après l'acceptation du devis"],1],
+["pay","visiteur",3,1900,3650,420,"Le client","Le client règle",["Avec le lien de paiement reçu"],1],
+["cal","auto",2,1900,3880,460,"Automatique","Calendrier central des disponibilités",["Une ligne par logement et par date : Le Chêne, Le Cèdre, domaine entier","Domaine entier réservé : les deux gîtes sont bloqués","Un gîte réservé : domaine entier bloqué, l'autre gîte reste libre"]],
+["h_event","humain",2,1300,3880,360,"Le domaine","Événement ou indisponibilité",["Saisi par l'équipe : privatisation, travaux, fermeture","Règle de blocage d'un événement : à confirmer"],1],
+["d_conflit","dec",2,1900,4240,310,"","Conflit ?"],
+["h_alerte","humain",2,2440,4270,340,"Le domaine","Une personne tranche",["Le calendrier ne choisit jamais seul"]],
+["pub","auto",2,1900,4570,480,"Automatique","Publication des disponibilités",["Page de réservation : dates grisées","Agenda de visites : pas de visite pendant un événement","Envoyée directement à Airbnb et Booking"]],
+["plat","externe",2,500,4570,420,"Outil externe","Airbnb et Booking",["Reliés directement à notre calendrier","Dans les deux sens : nos dates partent, leurs réservations arrivent"]],
+["socle","neutre",0,1380,4980,2500,"Socle · sous toutes les pages","Ce qui tient tout le système",[]]
 ];
 /* liens : [a,b,{from,to,label,dot,mid,wp,so,eo}] */
 const LIENS=[
-["seo","start",{from:"r",to:"l",label:"visiteurs"}],
+["seo","start",{from:"r",to:"l",label:"visiteurs",so:-10,eo:-35}],
+["social","start",{from:"r",to:"l",label:"visiteurs",eo:35,dot:1}],
 ["start","home"],["home","d_porte"],
 ["d_porte","p_reunir",{from:"l",label:"entreprise"}],
-["d_porte","p_celebrer",{label:"famille ou amis",mid:690,from:"b"}],
+["d_porte","p_celebrer",{label:"famille ou amis",mid:730,from:"b"}],
 ["d_porte","p_sejourner",{from:"r",label:"vacances"}],
-["p_sejourner","commun",{from:"r",to:"l",dot:1,label:"pages liées"}],
-["p_reunir","d_action",{mid:1000}],["p_celebrer","d_action",{mid:1000}],
-["p_sejourner","d_dates"],
+["p_sejourner","g_chene",{from:"r",to:"l",dot:1,label:"pages",so:-20}],
+["p_sejourner","g_cedre",{from:"r",to:"l",dot:1,so:0}],
+["p_sejourner","g_dom",{from:"r",to:"l",dot:1,so:20}],
+["p_reunir","d_action",{mid:1040}],["p_celebrer","d_action",{mid:1040}],
+["p_sejourner","f_app",{label:"réserver"}],
 ["d_action","f_devis",{from:"l",label:"devis"}],
 ["d_action","v_creneaux",{from:"r",label:"visite"}],
-["d_dates","f_sejour",{label:"oui"}],
-["d_dates","m_indispo",{from:"l",label:"non"}],
-["f_devis","a_accuse"],["v_creneaux","v_form"],["f_sejour","s_attente"],
+["f_app","d_mode"],
+["d_mode","docs",{from:"r",to:"r",label:"oui : si disponible",ld:120,wp:(A,B)=>[[2250,A.cy],[2250,B.cy]]}],
+["d_mode","crm",{label:"non : à valider",mid:2340}],
+["f_devis","a_accuse"],["v_creneaux","v_form"],
 ["v_form","v_confirm",{wp:(A,B)=>[[A.cx,A.b+20],[B.cx,A.b+20]]}],
 ["agenda","v_creneaux",{from:"t",to:"l",dot:1,label:"créneaux libres",wp:(A,B)=>[[A.cx,B.cy]]}],
 ["v_confirm","agenda",{from:"l",to:"r",label:"rendez-vous créé"}],
-["a_accuse","crm",{mid:2340}],["v_confirm","crm",{mid:2340}],["s_attente","crm",{mid:2340}],
+["a_accuse","crm",{mid:2340}],["v_confirm","crm",{mid:2340}],
 ["crm","mesure",{from:"l",to:"r",label:"chaque contact"}],
 ["mesure","rapport"],
 ["rapport","seo",{from:"l",to:"l",dot:1,label:"on corrige",ld:170,wp:(A,B)=>[[60,A.cy],[60,B.cy]]}],
-["crm","h_reponse"],["h_reponse","d_type"],
-["d_type","ext_devis",{from:"l",label:"événement"}],
-["d_type","d_valide",{from:"r",label:"séjour"}],
+["crm","d_type"],
+["d_type","ext_devis",{from:"l",label:"devis"}],
+["d_type","v_rappel",{label:"visite"}],
+["d_type","d_valide",{from:"r",label:"réservation"}],
+["v_rappel","ext_devis",{from:"l",to:"r",label:"après la visite"}],
 ["ext_devis","d_gagne"],
-["d_gagne","ext_contrat",{label:"oui"}],
-["d_gagne","perdu",{from:"r",to:"l",label:"non"}],
-["d_valide","cal",{label:"oui"}],
+["d_gagne","docs",{from:"r",to:"l",label:"oui"}],
+["d_gagne","perdu",{label:"non"}],
+["d_valide","docs",{label:"oui"}],
 ["d_valide","h_refus",{from:"r",to:"l",label:"non"}],
 ["h_refus","crm",{from:"r",to:"r",dot:1,label:"statut mis à jour",ld:330,wp:(A,B)=>[[2690,A.cy],[2690,B.cy]]}],
-["h_event","cal",{from:"b",to:"l",eo:-45,wp:(A,B)=>[[A.cx,B.cy-45]]}],
-["ext_contrat","cal",{from:"r",to:"l",eo:70,label:"dates bloquées",wp:(A,B)=>[[1620,A.cy],[1620,B.cy+70]]}],
+["docs","pay"],["pay","cal",{label:"dates bloquées"}],
+["h_event","cal",{from:"r",to:"l",eo:-60}],
 ["cal","d_conflit"],
 ["d_conflit","pub",{label:"non"}],
 ["d_conflit","h_alerte",{from:"r",to:"l",label:"oui"}],
 ["h_alerte","cal",{from:"t",to:"r",dot:1,wp:(A,B)=>[[A.cx,B.cy]]}],
-["pub","cm",{from:"l",to:"r",label:"si channel manager"}],
-["cm","plat",{from:"l",to:"r",label:"dates bloquées"}],
-["cm","cal",{from:"t",to:"l",dot:1,eo:25,label:"réservation reçue d'une plateforme",wp:(A,B)=>[[A.cx,B.cy+25]]}],
-["pub","d_dates",{from:"r",to:"r",dot:1,label:"dates libres affichées",ld:1400,wp:(A,B)=>[[2780,A.cy],[2780,B.cy]]}]
+["pub","plat",{from:"l",to:"r",label:"disponibilités publiées"}],
+["plat","cal",{from:"t",to:"l",eo:60,label:"réservations reçues",wp:(A,B)=>[[A.cx,B.cy+60]]}],
+["pub","f_app",{from:"r",to:"r",dot:1,label:"dates libres affichées",ld:1400,wp:(A,B)=>[[2780,A.cy],[2780,B.cy]]}]
 ];
 
 const plan=document.getElementById("plan");
@@ -174,7 +181,7 @@ NOEUDS.forEach(([id,type,e,cx,y,w,tag,titre,lignes,dash])=>{
         <div><b>Domaine et accès au nom du client</b>Accès administrateur, changement de prestataire possible</div>
         <div><b>Modification par le client</b>Textes, photos, offres, capacités : solution à choisir</div>
         <div><b>Export complet</b>Site, données, calendrier, documentation</div>
-        <div><b>Coûts récurrents écrits au devis</b>SEO, channel manager, logiciel de devis. Pas de location annuelle du site</div></div>`;
+        <div><b>Coûts récurrents écrits au devis</b>Maintenance et SEO en option. Pas de location annuelle du site</div></div>`;
     }
   }
   plan.appendChild(d);ELS[id]=d;
@@ -242,7 +249,7 @@ document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>
 /* zoom */
 let Z=1;const vue=document.getElementById("vue");
 function zoom(z){Z=Math.max(.2,Math.min(1.6,z));plan.style.transform=`scale(${Z})`;
-  plan.style.marginBottom=(5120*(Z-1))+"px";plan.style.marginRight=(2900*(Z-1))+"px";
+  plan.style.marginBottom=(5350*(Z-1))+"px";plan.style.marginRight=(2900*(Z-1))+"px";
   document.getElementById("zval").textContent=Math.round(Z*100)+" %";}
 document.getElementById("zfit").onclick=()=>zoom((vue.clientWidth-20)/2900);
 document.getElementById("zm").onclick=()=>zoom(Z-.1);
