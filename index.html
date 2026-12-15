@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manoir de Pléac · Workflow du système demandé</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#2C2C2A;background:#fff}
+.haut{padding:22px 30px 10px}
+.haut h1{margin:0 0 4px;font-size:30px;font-weight:600}
+.haut p{margin:0 0 12px;color:#5F5E5A;font-size:15px;max-width:1100px}
+.legende{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.legende span{padding:4px 12px;border-radius:12px;border:1.5px solid}
+.outils{position:sticky;top:0;z-index:30;background:#fffffff2;border-bottom:1px solid #e3e1d8;padding:8px 30px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.outils button{border:1px solid #c9c7bd;background:#fff;border-radius:14px;padding:4px 12px;cursor:pointer;font-size:13px}
+.outils button.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+.outils .sep{width:1px;height:20px;background:#d6d4ca;margin:0 6px}
+#vue{overflow:auto;height:calc(100vh - 150px);background:#fff}
+#plan{position:relative;width:2900px;height:5120px;transform-origin:0 0}
+#plan svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.n{position:absolute;transform:translateX(-50%);border:2px solid;border-radius:10px;padding:11px 15px;transition:opacity .2s}
+.n .tg{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.n b{display:block;font-size:20px;line-height:1.25;margin-bottom:5px}
+.n p{margin:0 0 3px;font-size:16px;line-height:1.38}
+.n.visiteur{background:#E6F1FB;border-color:#185FA5;color:#042C53}
+.n.site{background:#E1F5EE;border-color:#0F6E56;color:#04342C}
+.n.auto{background:#EEEDFE;border-color:#534AB7;color:#26215C}
+.n.humain{background:#FAECE7;border-color:#993C1D;color:#4A1B0C}
+.n.externe{background:#FCEBEB;border-color:#A32D2D;color:#501313}
+.n.neutre{background:#F1EFE8;border-color:#5F5E5A;color:#2C2C2A}
+.n.dash{border-style:dashed;border-width:2.5px}
+.n.dec{border:0;background:none;padding:0;width:310px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center}
+.n.dec svg{position:absolute;inset:0;width:100%;height:100%}
+.n.dec b{position:relative;font-size:19px;margin:0;padding:0 70px;color:#412402}
+.n.dim,.lien.dim{opacity:.15}
+.socle{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.socle div{background:#fff;border:1.5px solid #5F5E5A;border-radius:8px;padding:10px 16px;font-size:16px;flex:1;min-width:300px}
+.socle div b{display:block;font-size:17px;margin:0 0 3px}
+.lien path{fill:none;stroke:#444441;stroke-width:2.2}
+.lien.dot path{stroke-dasharray:7 6;stroke:#7a7872}
+.lien text{font-size:15px;fill:#2C2C2A;paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="haut">
+  <h1>Domaine Le Manoir de Pléac · workflow du système demandé</h1>
+  <p>Ce n'est pas un plan de travail : c'est la carte des systèmes à mettre en place pour que ce que demande le client fonctionne. Du visiteur qui arrive jusqu'aux conséquences chez le domaine. Chaque bloc porte son étape de construction. Document interne OBT, d'après le brief de décembre 2026.</p>
+  <div class="legende">
+    <span style="background:#E6F1FB;border-color:#185FA5">Le visiteur</span>
+    <span style="background:#E1F5EE;border-color:#0F6E56">Une page du site</span>
+    <span style="background:#EEEDFE;border-color:#534AB7">Automatique (le système)</span>
+    <span style="background:#FAECE7;border-color:#993C1D">Le domaine (une personne)</span>
+    <span style="background:#FCEBEB;border-color:#A32D2D">Outil ou service externe</span>
+    <span style="background:#FAEEDA;border-color:#BA7517">Question : selon la réponse, on part d'un côté ou de l'autre</span>
+    <span style="background:#F1EFE8;border-color:#5F5E5A">Sortie ou socle</span>
+    <span style="border-style:dashed;border-color:#555">Bord en pointillés : étape 3, à venir</span>
+    <span style="border-style:dashed;border-color:#555">Flèche en pointillés : retour en arrière ou information</span>
+  </div>
+</div>
+<div class="outils">
+  <b>Montrer :</b>
+  <button class="on" data-f="all">Tout</button><button data-f="1">Étape 1 Socle</button><button data-f="2">Étape 2 Exploitation</button><button data-f="3">Étape 3 Évolution</button>
+  <span class="sep"></span>
+  <b>Zoom :</b>
+  <button id="zfit">Tout voir</button><button id="zm">−</button><button id="zp">+</button><button id="z100">100 %</button>
+  <span id="zval" style="color:#5F5E5A"></span>
+</div>
+<div id="vue"><div id="plan"></div></div>
+
+<script>
+const L=(n)=>n; // noeuds : [id,type,etape,cx,y,w,tag,titre,[lignes],dash]
+const NOEUDS=[
+["seo","externe",1,330,40,380,"Être trouvé","Référencement SEO et GEO",["1 200 € par mois","Une page dédiée par activité, SEO local, données structurées, visibilité dans les assistants IA, version anglaise"]],
+["start","visiteur",1,1250,40,480,"Le visiteur","Un visiteur arrive",["Recherche Google ou question posée à une IA","Fiche Google du domaine, lien d'une plateforme","Sur mobile ou ordinateur, en français ou en anglais"]],
+["home","site",1,1250,250,480,"Page du site","Page d'accueil",["« Une maison à vivre, des moments à partager »","Priorité visible aux entreprises","Trois portes : se réunir, célébrer, séjourner"]],
+["d_porte","dec",1,1250,480,310,"","Quelle porte ?"],
+["p_reunir","site",1,560,790,390,"Page du site","Se réunir · Entreprises",["Journées d'étude, comités de direction, séminaires résidentiels, cohésion d'équipe, soirées d'entreprise","Activité principale, dès janvier 2027"]],
+["p_celebrer","site",1,1100,790,390,"Page du site","Célébrer · Familles et amis",["Anniversaires et anniversaires de mariage, retrouvailles, EVJF et EVG, mariages","Activité complémentaire choisie"]],
+["p_sejourner","site",1,1900,790,390,"Page du site","Séjourner · Vacances",["Les étés à Pléac, Noël au domaine, séjours en famille ou entre amis","Location en autonomie, à la semaine"]],
+["commun","site",1,2440,790,340,"Pages du site","Pages communes",["Le Chêne, Le Cèdre, l'orangerie, le parc, la table, l'esprit du domaine, FAQ","Reliées depuis les trois portes"]],
+["d_action","dec",1,830,1100,310,"","Devis ou visite ?"],
+["d_dates","dec",2,1900,1100,310,"","Dates libres ?"],
+["f_devis","site",1,430,1420,420,"Page du site","Formulaire de devis",["Entreprise : société, dates, nombre de personnes, hébergement ou non, besoins","Famille : type d'événement, date, invités, couchages"]],
+["v_creneaux","auto",1,1100,1420,380,"Automatique","Créneaux de visite libres",["Horaires de visite moins les événements, les indisponibilités et les visites déjà prises"]],
+["m_indispo","site",2,1500,1450,300,"Page du site","Dates indisponibles",["Message clair, autres dates proposées"]],
+["f_sejour","site",2,1900,1420,380,"Page du site","Demande de séjour",["Logement, dates, nombre de personnes, coordonnées, message","Pas de paiement en ligne"]],
+["a_accuse","auto",1,430,1790,360,"Automatique","Accusé de réception",["Mail au visiteur","Alerte immédiate au domaine"]],
+["v_form","site",1,1100,1740,380,"Page du site","Choix du créneau",["Nom, contact, activité, date d'événement envisagée, nombre de personnes"]],
+["s_attente","auto",2,1900,1740,380,"Automatique","Demande en attente",["Alerte au domaine","Blocage provisoire des dates : à décider"]],
+["agenda","externe",1,720,2060,320,"Outil externe","Agenda de travail du domaine",["Google ou Outlook : à confirmer","Visites, événements, indisponibilités"]],
+["v_confirm","auto",1,1250,2060,380,"Automatique","Visite confirmée",["Mail avec invitation de calendrier","Rendez-vous créé dans l'agenda"]],
+["crm","auto",2,1250,2420,600,"Automatique · CRM","Fiche de la demande",["Coordonnées, dates, besoins, activité, source, historique","Statuts : nouvelle, contactée, visite planifiée, devis envoyé, relance, gagnée ou perdue","Relances programmées. Avant l'étape 2 : simple e-mail à l'équipe"]],
+["mesure","auto",1,330,2420,380,"Automatique","Mesure des contacts directs",["Formulaires, visites et demandes comptés par page, activité et origine","Search Console, Analytics (le SEO est vendu)"]],
+["rapport","humain",1,330,2740,380,"Le domaine et OBT","Rapport mensuel",["Actions faites, résultats, priorité du mois suivant","Aucun classement garanti"]],
+["h_reponse","humain",2,1250,2740,480,"Le domaine","Le domaine répond",["Cible : pendant que le prospect est encore engagé","Propose une visite si utile"]],
+["d_type","dec",2,1250,3040,310,"","Quel type de demande ?"],
+["ext_devis","externe",3,560,3340,420,"Outil externe","Devis",["Dans leur logiciel de devis et de comptabilité (à identifier)","Après la visite si elle a eu lieu"],1],
+["d_valide","dec",2,1900,3340,310,"","Séjour accepté ?"],
+["h_event","humain",2,1400,3340,360,"Le domaine","Événement ou indisponibilité",["Saisi par l'équipe : privatisation, travaux, fermeture","Règle de blocage d'un événement : à confirmer"]],
+["h_refus","humain",2,2440,3340,340,"Le domaine","Refus ou autres dates",["Mail au visiteur, statut mis à jour"]],
+["d_gagne","dec",3,560,3640,310,"","Devis accepté ?"],
+["perdu","neutre",3,950,3690,230,"Sortie","Perdu",["Motif noté dans la fiche"],1],
+["cal","auto",2,1900,3690,440,"Automatique","Calendrier central des disponibilités",["Une ligne par logement et par date : Le Chêne, Le Cèdre, domaine entier","Domaine entier réservé : les deux gîtes sont bloqués","Un gîte réservé : domaine entier bloqué, l'autre gîte reste libre"]],
+["ext_contrat","externe",3,560,3960,420,"Outil externe","Contrat",["Préparé à partir de leurs modèles","Aucun envoi sans validation du domaine"],1],
+["d_conflit","dec",2,1900,4030,310,"","Conflit ?"],
+["h_alerte","humain",2,2440,4060,340,"Le domaine","Une personne tranche",["Le calendrier ne choisit jamais seul"]],
+["pub","auto",2,1900,4350,480,"Automatique","Publication des disponibilités",["Page Séjourner : dates grisées","Agenda de visites : pas de visite pendant un événement","Plateformes de réservation"]],
+["cm","externe",2,1100,4350,400,"Outil externe","Channel manager",["Si le domaine vend sur plusieurs plateformes","Abonnement à la charge du client","Sans lui : synchronisation différée, risque de double réservation"]],
+["plat","externe",2,500,4350,380,"Outil externe","Airbnb, Booking, autres",["À confirmer avec le client","Une réservation reçue ici revient dans le calendrier"]],
+["socle","neutre",0,1380,4740,2500,"Socle · sous toutes les pages","Ce qui tient tout le système",[]]
+];
+/* liens : [a,b,{from,to,label,dot,mid,wp,so,eo}] */
+const LIENS=[
+["seo","start",{from:"r",to:"l",label:"visiteurs"}],
+["start","home"],["home","d_porte"],
+["d_porte","p_reunir",{from:"l",label:"entreprise"}],
+["d_porte","p_celebrer",{label:"famille ou amis",mid:690,from:"b"}],
+["d_porte","p_sejourner",{from:"r",label:"vacances"}],
+["p_sejourner","commun",{from:"r",to:"l",dot:1,label:"pages liées"}],
+["p_reunir","d_action",{mid:1000}],["p_celebrer","d_action",{mid:1000}],
+["p_sejourner","d_dates"],
+["d_action","f_devis",{from:"l",label:"devis"}],
+["d_action","v_creneaux",{from:"r",label:"visite"}],
+["d_dates","f_sejour",{label:"oui"}],
+["d_dates","m_indispo",{from:"l",label:"non"}],
+["f_devis","a_accuse"],["v_creneaux","v_form"],["f_sejour","s_attente"],
+["v_form","v_confirm",{wp:(A,B)=>[[A.cx,A.b+20],[B.cx,A.b+20]]}],
+["agenda","v_creneaux",{from:"t",to:"l",dot:1,label:"créneaux libres",wp:(A,B)=>[[A.cx,B.cy]]}],
+["v_confirm","agenda",{from:"l",to:"r",label:"rendez-vous créé"}],
+["a_accuse","crm",{mid:2340}],["v_confirm","crm",{mid:2340}],["s_attente","crm",{mid:2340}],
+["crm","mesure",{from:"l",to:"r",label:"chaque contact"}],
+["mesure","rapport"],
+["rapport","seo",{from:"l",to:"l",dot:1,label:"on corrige",ld:170,wp:(A,B)=>[[60,A.cy],[60,B.cy]]}],
+["crm","h_reponse"],["h_reponse","d_type"],
+["d_type","ext_devis",{from:"l",label:"événement"}],
+["d_type","d_valide",{from:"r",label:"séjour"}],
+["ext_devis","d_gagne"],
+["d_gagne","ext_contrat",{label:"oui"}],
+["d_gagne","perdu",{from:"r",to:"l",label:"non"}],
+["d_valide","cal",{label:"oui"}],
+["d_valide","h_refus",{from:"r",to:"l",label:"non"}],
+["h_refus","crm",{from:"r",to:"r",dot:1,label:"statut mis à jour",ld:330,wp:(A,B)=>[[2690,A.cy],[2690,B.cy]]}],
+["h_event","cal",{from:"b",to:"l",eo:-45,wp:(A,B)=>[[A.cx,B.cy-45]]}],
+["ext_contrat","cal",{from:"r",to:"l",eo:70,label:"dates bloquées",wp:(A,B)=>[[1620,A.cy],[1620,B.cy+70]]}],
+["cal","d_conflit"],
+["d_conflit","pub",{label:"non"}],
+["d_conflit","h_alerte",{from:"r",to:"l",label:"oui"}],
+["h_alerte","cal",{from:"t",to:"r",dot:1,wp:(A,B)=>[[A.cx,B.cy]]}],
+["pub","cm",{from:"l",to:"r",label:"si channel manager"}],
+["cm","plat",{from:"l",to:"r",label:"dates bloquées"}],
+["cm","cal",{from:"t",to:"l",dot:1,eo:25,label:"réservation reçue d'une plateforme",wp:(A,B)=>[[A.cx,B.cy+25]]}],
+["pub","d_dates",{from:"r",to:"r",dot:1,label:"dates libres affichées",ld:1400,wp:(A,B)=>[[2780,A.cy],[2780,B.cy]]}]
+];
+
+const plan=document.getElementById("plan");
+const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");plan.appendChild(svg);
+svg.innerHTML='<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444441"/></marker><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a7872"/></marker></defs>';
+const ELS={};
+NOEUDS.forEach(([id,type,e,cx,y,w,tag,titre,lignes,dash])=>{
+  const d=document.createElement("div");d.id=id;d.dataset.e=e;
+  d.className="n "+type+(dash?" dash":"");
+  d.style.left=cx+"px";d.style.top=y+"px";
+  if(type==="dec"){
+    d.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,2 98,50 50,98 2,50" fill="#FAEEDA" stroke="#BA7517" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><b>${titre}</b>`;
+  }else{
+    d.style.width=w+"px";
+    const et=e===0?"":(" · Étape "+e);
+    d.innerHTML=`<div class="tg">${tag}${et}</div><b>${titre}</b>`+(lignes||[]).map(l=>`<p>${l}</p>`).join("");
+    if(id==="socle"){
+      d.innerHTML+=`<div class="socle">
+        <div><b>Hébergement OBT et sécurité</b>Sauvegardes, mise en sécurité constante, conformité</div>
+        <div><b>Domaine et accès au nom du client</b>Accès administrateur, changement de prestataire possible</div>
+        <div><b>Modification par le client</b>Textes, photos, offres, capacités : solution à choisir</div>
+        <div><b>Export complet</b>Site, données, calendrier, documentation</div>
+        <div><b>Coûts récurrents écrits au devis</b>SEO, channel manager, logiciel de devis. Pas de location annuelle du site</div></div>`;
+    }
+  }
+  plan.appendChild(d);ELS[id]=d;
+});
+function R(id){const d=ELS[id];const w=d.offsetWidth,h=d.offsetHeight,cx=d.offsetLeft,t=d.offsetTop;
+  return{l:cx-w/2,r:cx+w/2,t:t,b:t+h,cx:cx,cy:t+h/2,w:w,h:h};}
+function port(A,p,off){off=off||0;
+  if(p==="b")return[A.cx+off,A.b];if(p==="t")return[A.cx+off,A.t];
+  if(p==="r")return[A.r,A.cy+off];return[A.l,A.cy+off];}
+function pts(A,B,o){
+  const from=o.from||"b",to=o.to||"t";
+  const S=port(A,from,o.so),E=port(B,to,o.eo);
+  if(o.wp)return[S,...o.wp(A,B),E];
+  const vS=from==="b"||from==="t",vE=to==="t"||to==="b";
+  if(vS&&vE){if(Math.abs(S[0]-E[0])<3)return[S,E];const m=o.mid!=null?o.mid:(S[1]+E[1])/2;return[S,[S[0],m],[E[0],m],E];}
+  if(!vS&&vE)return[S,[E[0],S[1]],E];
+  if(vS&&!vE)return[S,[S[0],E[1]],E];
+  if(Math.abs(S[1]-E[1])<3)return[S,E];const mx=(S[0]+E[0])/2;return[S,[mx,S[1]],[mx,E[1]],E];
+}
+function chemin(p,r){
+  let d=`M${p[0][0]},${p[0][1]}`;
+  for(let i=1;i<p.length-1;i++){
+    const a=p[i-1],b=p[i],c=p[i+1];
+    const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);
+    const k=Math.min(r,l1/2,l2/2);
+    const p1=[b[0]-(b[0]-a[0])/l1*k,b[1]-(b[1]-a[1])/l1*k],p2=[b[0]+(c[0]-b[0])/l2*k,b[1]+(c[1]-b[1])/l2*k];
+    d+=` L${p1[0]},${p1[1]} Q${b[0]},${b[1]} ${p2[0]},${p2[1]}`;
+  }
+  const z=p[p.length-1];return d+` L${z[0]},${z[1]}`;
+}
+function pointA(p,dist){let rest=dist;for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+  if(rest<=l||i===p.length-1){const t=Math.min(rest/l,1);return[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t];}rest-=l;}return p[0];}
+const GLIENS=[];
+function dessiner(){
+  svg.querySelectorAll(".lien").forEach(x=>x.remove());GLIENS.length=0;
+  LIENS.forEach(([a,b,o])=>{
+    o=o||{};const A=R(a),B=R(b);const p=pts(A,B,o);
+    const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","lien"+(o.dot?" dot":""));
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d",chemin(p,16));path.setAttribute("marker-end",o.dot?"url(#fd)":"url(#f)");g.appendChild(path);
+    if(o.label){const q=pointA(p,o.ld||95);const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",q[0]);t.setAttribute("y",q[1]-8);t.setAttribute("text-anchor","middle");t.textContent=o.label;g.appendChild(t);}
+    svg.appendChild(g);GLIENS.push([a,b,g]);
+  });
+  const E=document.querySelectorAll(".filtres");
+}
+dessiner();
+
+/* contrôle de chevauchement */
+(function(){const ids=Object.keys(ELS);const out=[];
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=R(ids[i]),b=R(ids[j]);
+  if(a.l<b.r&&b.l<a.r&&a.t<b.b&&b.t<a.b)out.push(ids[i]+" x "+ids[j]);}
+ window.__chev=out;if(out.length)console.warn("Chevauchements",out);
+ const maxB=Math.max(...ids.map(i=>R(i).b));window.__maxB=maxB;})();
+
+/* filtre par étape */
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-f]").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  const f=b.dataset.f;
+  const dim=id=>f!=="all"&&ELS[id].dataset.e!=="0"&&ELS[id].dataset.e!==f;
+  Object.keys(ELS).forEach(id=>ELS[id].classList.toggle("dim",dim(id)));
+  GLIENS.forEach(([a,b2,g])=>g.classList.toggle("dim",dim(a)||dim(b2)));
+}));
+
+/* zoom */
+let Z=1;const vue=document.getElementById("vue");
+function zoom(z){Z=Math.max(.2,Math.min(1.6,z));plan.style.transform=`scale(${Z})`;
+  plan.style.marginBottom=(5120*(Z-1))+"px";plan.style.marginRight=(2900*(Z-1))+"px";
+  document.getElementById("zval").textContent=Math.round(Z*100)+" %";}
+document.getElementById("zfit").onclick=()=>zoom((vue.clientWidth-20)/2900);
+document.getElementById("zm").onclick=()=>zoom(Z-.1);
+document.getElementById("zp").onclick=()=>zoom(Z+.1);
+document.getElementById("z100").onclick=()=>zoom(1);
+zoom(Math.min(.55,(vue.clientWidth-20)/2900));
+</script>
+</body>
+</html>
